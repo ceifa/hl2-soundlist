@@ -138,8 +138,6 @@
 </div>
 
 <style>
-	@import url('https://fonts.googleapis.com/css2?family=Inter&display=swap');
-
 	.header {
 		display: flex;
 		justify-content: space-between;
