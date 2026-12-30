@@ -23,8 +23,9 @@
 
 	$effect(() => {
 		sound;
+		if (paused) audio.pause();
 		// Rejects when another sound is picked before this one loads; onerror covers real failures.
-		audio.play().catch(() => {});
+		else audio.play().catch(() => {});
 	});
 
 	// Most sounds last under a second or two, where m:ss would read 0:00.
@@ -39,12 +40,16 @@
 		bind:this={audio}
 		src={sound.url}
 		{loop}
-		bind:paused
+		onplay={() => (paused = false)}
+		onpause={() => (paused = true)}
 		bind:currentTime={time}
 		bind:duration
 		bind:volume
 		onloadstart={() => (failed = false)}
-		onerror={() => (failed = true)}
+		onerror={() => {
+			failed = true;
+			paused = true;
+		}}
 	></audio>
 
 	<div class="controls">
