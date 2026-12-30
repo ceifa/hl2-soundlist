@@ -20,8 +20,11 @@
 		volume = Number(localStorage.getItem('volume') ?? 0.75);
 	});
 
+	// Most sounds last under a second or two, where m:ss would read 0:00.
 	const format = (seconds: number) =>
-		`${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
+		duration < 10
+			? `${seconds.toFixed(1)}s`
+			: `${Math.floor(seconds / 60)}:${String(Math.floor(seconds % 60)).padStart(2, '0')}`;
 </script>
 
 <section class="player" aria-label="Player">

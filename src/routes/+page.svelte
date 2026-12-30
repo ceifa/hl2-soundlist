@@ -412,6 +412,10 @@
 		text-align: left;
 	}
 
+	.play:focus-visible {
+		outline-offset: -2px;
+	}
+
 	.play > :global(svg) {
 		flex: none;
 		color: var(--muted);
