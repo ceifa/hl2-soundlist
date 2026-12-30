@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import { replaceState } from '$app/navigation';
+	import { goto } from '$app/navigation';
 	import CopyButton from '#lib/CopyButton.svelte';
 	import Icon from '#lib/Icon.svelte';
 	import Player from '#lib/Player.svelte';
@@ -50,7 +50,7 @@
 			...(query ? [['q', query]] : []),
 			...selected.map((name) => ['in', name])
 		]);
-		replaceState(params.size ? `?${params}` : location.pathname, {});
+		goto(params.size ? `?${params}` : location.pathname, { shallow: true, replace: true });
 		const top = listTop - toolbarHeight;
 		if (window.scrollY > top) window.scrollTo(0, top);
 	};
