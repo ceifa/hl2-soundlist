@@ -10,6 +10,7 @@
 		onstep
 	}: { sound: Sound; paused: boolean; onstep: (step: 1 | -1) => void } = $props();
 
+	let audio: HTMLAudioElement;
 	let time = $state(0);
 	let duration = $state(0);
 	let volume = $state(0.75);
@@ -20,6 +21,12 @@
 		volume = Number(localStorage.getItem('volume') ?? 0.75);
 	});
 
+	$effect(() => {
+		sound;
+		// Rejects when another sound is picked before this one loads; onerror covers real failures.
+		audio.play().catch(() => {});
+	});
+
 	// Most sounds last under a second or two, where m:ss would read 0:00.
 	const format = (seconds: number) =>
 		duration < 10
@@ -28,10 +35,9 @@
 </script>
 
 <section class="player" aria-label="Player">
-	<!-- svelte-ignore a11y_autoplay (the player only exists after a click on a sound) -->
 	<audio
+		bind:this={audio}
 		src={sound.url}
-		autoplay
 		{loop}
 		bind:paused
 		bind:currentTime={time}

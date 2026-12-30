@@ -71,7 +71,6 @@
 			paused = !paused;
 		} else {
 			current = sound;
-			paused = false;
 		}
 	};
 
@@ -80,7 +79,6 @@
 		const next = index === -1 ? 0 : index + by;
 		if (!results[next]) return;
 		current = results[next];
-		paused = false;
 
 		const top = listTop + next * ROW;
 		const above = top - toolbarHeight;
