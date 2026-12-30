@@ -1,8 +1,12 @@
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
-import type { UserConfig } from 'vite';
+import { defineConfig } from 'vite';
 
-const config: UserConfig = {
-	plugins: [sveltekit()]
-};
-
-export default config;
+export default defineConfig({
+	plugins: [
+		sveltekit({
+			// The Cloudflare Pages project publishes this directory.
+			adapter: adapter({ pages: '.svelte-kit/cloudflare' })
+		})
+	]
+});

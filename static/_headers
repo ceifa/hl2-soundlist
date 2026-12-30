@@ -1,0 +1,5 @@
+/_app/immutable/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/hl2/sound/*
+  Cache-Control: public, max-age=31536000, immutable
